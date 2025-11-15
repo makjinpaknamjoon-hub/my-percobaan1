@@ -1,0 +1,18 @@
+{
+  "packageId": "com.myactivity.app",
+  "host": "example.com",
+  "name": "Pengelola Kegiatan",
+  "launcherName": "Kegiatan",
+  "startUrl": "/index.html",
+  "display": "standalone",
+  "themeColor": "#0ea5a4",
+  "backgroundColor": "#f4f7fb",
+  "navigationColor": "#0ea5a4",
+  "navigationColorDark": "#0ea5a4",
+  "navigationDividerColor": "#00000000",
+  "navigationDividerColorDark": "#00000000",
+  "iconUrl": "https://raw.githubusercontent.com/google/material-design-icons/master/png/action/androidstudio/2x/baseline_android_black_48dp.png",
+  "enableNotifications": false,
+  "orientation": "portrait",
+  "fingerprints": []
+}

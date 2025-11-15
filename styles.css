@@ -1,0 +1,37 @@
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --muted:#6b7280; --accent:#0ea5a4; --accent-2:#7c3aed;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family:Inter, system-ui, Arial, sans-serif; background:var(--bg); color:#0f172a;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+.container{max-width:920px;margin:28px auto;padding:16px}
+header{margin-bottom:12px}
+h1{margin:0 0 4px 0;font-size:20px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.card{background:var(--card);border-radius:var(--radius);padding:12px;box-shadow:0 6px 18px rgba(11,15,26,0.06);margin-bottom:12px}
+.form-card .row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.row input[type="text"], .row input[type="date"], .row input[type="time"], .row select, textarea, input[type="search"]{
+  flex:1;padding:8px;border:1px solid #e6eef8;border-radius:8px;background:transparent;font:inherit;
+}
+textarea{width:100%;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:8px 10px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);background:#fff;cursor:pointer}
+.btn.primary{background:var(--accent);color:white;border:none}
+.btn.ghost{background:transparent;border:1px solid rgba(15,23,42,0.06)}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.item{display:flex;justify-content:space-between;gap:8px;padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.03);align-items:center}
+.item-left{display:flex;gap:12px;align-items:flex-start;flex:1}
+.item h3{margin:0;font-size:15px}
+.item p{margin:4px 0 0 0;color:var(--muted);font-size:13px}
+.badge{font-size:12px;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,0.04);margin-left:6px}
+.item-actions{display:flex;gap:6px;align-items:center}
+.empty{padding:18px;border-radius:8px;text-align:center;color:var(--muted);margin-top:8px}
+@media(max-width:700px){
+  .form-card .row{flex-direction:column;align-items:stretch}
+  .controls{flex-direction:column;align-items:stretch}
+}

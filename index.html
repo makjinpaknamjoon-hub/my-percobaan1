@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pengelola Kegiatan — Offline</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="manifest" href="/manifest.json">
+  <script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/service-worker.js').catch(console.error);
+        }
+  </script>
+
+</head>
+<body>
+  
+  <main class="container">
+    <header>
+      <h1>Pengelola Kegiatan</h1>
+      <p class="muted">Offline / LocalStorage</p>
+    </header>
+
+    <section class="card form-card">
+      <form id="form">
+        <div class="row">
+          <input id="title" type="text" placeholder="Judul kegiatan (wajib)" required />
+          <select id="priority" title="Prioritas">
+            <option value="medium" selected>Sedang</option>
+            <option value="high">Tinggi</option>
+            <option value="low">Rendah</option>
+          </select>
+        </div>
+        <div class="row">
+          <input id="date" type="date" />
+          <input id="time" type="time" />
+        </div>
+        <div class="row">
+          <input id="category" type="text" placeholder="Kategori (opsional)" />
+        </div>
+        <div class="row">
+          <textarea id="desc" rows="2" placeholder="Deskripsi (opsional)"></textarea>
+        </div>
+        <div class="row actions">
+          <button class="btn primary" type="submit">Tambah</button>
+          <button class="btn" id="clearAllBtn" type="button">Hapus Semua</button>
+          <button class="btn ghost" id="exportBtn" type="button">Ekspor</button>
+          <button class="btn ghost" id="importBtn" type="button">Impor</button>
+          <input id="fileInput" type="file" accept="application/json" style="display:none" />
+        </div>
+      </form>
+    </section>
+
+    <section class="card controls">
+      <input id="search" type="search" placeholder="Cari..." />
+      <select id="filterPriority">
+        <option value="">Semua Prioritas</option>
+        <option value="high">Tinggi</option>
+        <option value="medium">Sedang</option>
+        <option value="low">Rendah</option>
+      </select>
+      <select id="sortBy">
+        <option value="created_desc">Terbaru</option>
+        <option value="date_asc">Tanggal terdekat</option>
+        <option value="priority">Prioritas</option>
+      </select>
+    </section>
+
+    <section class="card list-card">
+      <div id="stats" class="muted">Memuat...</div>
+      <div id="list" class="list"></div>
+      <div id="empty" class="empty">Belum ada kegiatan. Tambah di atas.</div>
+    </section>
+
+    <footer class="muted small">LocalStorage key: <code id="lsKey">my-activity-manager-v1</code></footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+
